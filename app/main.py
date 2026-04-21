@@ -16,3 +16,8 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(users_router)
 app.include_router(posts_router)
 app.include_router(comments_router)
+
+@app.get("/")
+def get_root():
+   return{"message": "Welcome to the HE24 Blog API"}
+

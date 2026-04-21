@@ -22,3 +22,9 @@ def delete_post(post_id: int, session: SessionDep):
     session.delete(post)
     session.commit()
     return {"ok": True}
+
+def get_post(post_id: int, session: SessionDep):
+    post = session.get(Post, post_id)
+    if not post:
+        raise HTTPException(status_code=404, detail="Post not found")
+    return post

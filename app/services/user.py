@@ -1,3 +1,5 @@
+from http import client
+
 from app.schemas.user import UserCreate
 from app.models.user import User
 from app.database import SessionDep
@@ -22,3 +24,4 @@ def delete_user(user_id: int, session: SessionDep) -> dict:
     session.delete(user)
     session.commit()
     return {"ok": True}
+

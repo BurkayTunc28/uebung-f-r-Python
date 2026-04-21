@@ -22,7 +22,7 @@ def get_users(
     offset: int = 0,
     limit: Annotated[int, Query(le=100)] = 100,
 ) -> list[UserPublic]:
-    return get_users_service(session=session, offset=offset, limit=license)
+    return get_users_service(session=session, offset=offset, limit=limit)
 
 @router.delete("/{user_id}")
 def delete_user(user_id: int, session: SessionDep) -> dict:
